@@ -5,7 +5,10 @@ class Song:
     genres = set()
     artists = set()
     genre_count = {}
-    artists_count = {}
+    artist_count = {}
+
+    # Keep the plural name as an alias for compatibility
+    artists_count = artist_count
 
     def __init__(self, name, artist, genre):
         # Instance attributes
@@ -13,7 +16,7 @@ class Song:
         self.artist = artist
         self.genre = genre
 
-        # Update the music library statistics
+        # Update library statistics whenever a song is created
         Song.add_song_to_count()
         Song.add_to_genres(genre)
         Song.add_to_artists(artist)
@@ -27,17 +30,17 @@ class Song:
 
     @classmethod
     def add_to_genres(cls, genre):
-        # Store unique genres
+        # Add unique genres
         cls.genres.add(genre)
 
     @classmethod
     def add_to_artists(cls, artist):
-        # Store unique artists
+        # Add unique artists
         cls.artists.add(artist)
 
     @classmethod
     def add_to_genre_count(cls, genre):
-        # Count songs belonging to each genre
+        # Count songs in each genre
         if genre in cls.genre_count:
             cls.genre_count[genre] += 1
         else:
@@ -45,9 +48,8 @@ class Song:
 
     @classmethod
     def add_to_artists_count(cls, artist):
-        # Count songs belonging to each artist
-        if artist in cls.artists_count:
-            cls.artists_count[artist] += 1
+        # Count songs by each artist
+        if artist in cls.artist_count:
+            cls.artist_count[artist] += 1
         else:
-            cls.artists_count[artist] = 1
-
+            cls.artist_count[artist] = 1
