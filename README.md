@@ -21,21 +21,44 @@ You're tasked with creating a Song class that not only represents individual son
 
 ### Setup
 
-Before we begin coding, let's complete the initial setup for this lesson: 
-* Fork and Clone 
-  * Go to the provided GitHub repository link.
-  * Fork the repository to your GitHub account.
-  * Clone the forked repository to your local machine.
-* Open and Run File
-  * Open the project in VSCode.
-  * Run npm install to install all necessary dependencies.
+This is a Python project. After forking and cloning the repository, install its dependencies with Pipenv and run the test suite:
+
+```bash
+pipenv install
+pipenv run pytest
+```
 
 ### Task 1: Define the Problem
 
 Build a song class. As a user, one should be able to:
 * Build a song object
-* See information about all songs
-* Use methods that will add to the songs
+* Track the total number of songs, unique artists and genres, and per-artist and per-genre song counts
+* Update these class-level statistics whenever a song is created
+
+For example, creating multiple songs with the same artist or genre adds to that artist's or genre's count without duplicating the artist or genre in the unique lists:
+
+```python
+from lib.song import Song
+
+song = Song("Halo", "Beyonce", "Pop")
+print(song.name, song.artist, song.genre)
+print(Song.count)
+print(Song.artists)
+print(Song.genres)
+print(Song.artists_count)
+print(Song.genre_count)
+```
+
+In a fresh Python process, this prints:
+
+```text
+Halo Beyonce Pop
+1
+['Beyonce']
+['Pop']
+{'Beyonce': 1}
+{'Pop': 1}
+```
 
 ### Task 2: Determine the Design
 
