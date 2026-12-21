@@ -7,8 +7,7 @@ class Song:
     genres = []         # unique genres
     artists = []        # unique artists
     genre_count = {}    # songs per genre, e.g. {"Rap": 5, "Rock": 1}
-    artists_count = {}  # songs per artist, e.g. {"Beyonce": 17}
-    artist_count = {}   # compatibility alias used by the lab tests
+    artist_count = {}  # songs per artist, e.g. {"Beyonce": 17}
 
     def __init__(self, name, artist, genre):
         # Instance attributes belong to this song only
@@ -21,7 +20,7 @@ class Song:
         Song.add_to_genres(genre)
         Song.add_to_artists(artist)
         Song.add_to_genre_count(genre)
-        Song.add_to_artists_count(artist)
+        Song.add_to_artist_count(artist)
 
     @classmethod
     def add_song_to_count(cls):
@@ -46,9 +45,8 @@ class Song:
         cls.genre_count[genre] = cls.genre_count.get(genre, 0) + 1
 
     @classmethod
-    def add_to_artists_count(cls, artist):
+    def add_to_artist_count(cls, artist):
         """Add 1 to the artist's total, starting from 0 if they are new."""
-        cls.artists_count[artist] = cls.artists_count.get(artist, 0) + 1
         cls.artist_count[artist] = cls.artist_count.get(artist, 0) + 1
 
 
@@ -62,4 +60,4 @@ if __name__ == "__main__":
     print("Genres:", Song.genres)
     print("Artists:", Song.artists)
     print("Songs per genre:", Song.genre_count)
-    print("Songs per artist:", Song.artists_count)
+    print("Songs per artist:", Song.artist_count)
